@@ -75,6 +75,7 @@ h1 span:after{
     height: 50%;
     background: slategray;
     opacity: .5;
+    z-index: -1;
 }
 
 .board-wrapper{
@@ -109,13 +110,34 @@ h1 span:after{
     opacity: .8;
     transform: rotate(-2deg);
 }
+.cell[data-idx="0"]:before{
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 180px;
+    background: #000;
+    top: -120px;
+    left: 24px;
+}
+.cell[data-idx="0"]:after{
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 100px;
+    top: -120px;
+    left: 48px;
+    border-left: 100px solid #f00;
+    border-right: 100px solid transparent;
+    border-top: 50px solid transparent;
+    border-bottom: 50px solid transparent;
+    box-sizing: border-box;
+}
 .cell[data-idx][data-special="-3"]:before{content: '-3'; color: orange;}
 .cell[data-idx][data-special="-2"]:before{content: '-2'; color: orange;}
 .cell[data-idx][data-special="-1"]:before{content: '-1'; color: orange;}
 .cell[data-idx][data-special="1"]:before{content: '1';}
 .cell[data-idx][data-special="2"]:before{content: '2';}
 .cell[data-idx][data-special="3"]:before{content: '3';}
-    
 
 .controller-wrapper{
     position: absolute;
@@ -125,7 +147,6 @@ h1 span:after{
     bottom: 360px;
     padding: 72px;
 }
-
 
 .controller-wrapper .team-cards{
     display: flex;
@@ -161,6 +182,20 @@ h1 span:after{
     border: 0;
     border-bottom: 1px solid #000;
     background: 0;
+    display: block;
+}
+.controller-wrapper .team-card > input + div span{
+    display: block;
+    margin-top: 50px;
+    height: 240px;
+}
+.controller-wrapper .team-card[data-card="team1"] > input + div span{
+    background: url(../img/red_car.webp) no-repeat 50%;
+    background-size: contain;
+}
+.controller-wrapper .team-card[data-card="team2"] > input + div span{
+    background: url(../img/blue_car.webp) no-repeat 50%;
+    background-size: contain;
 }
 .controller-wrapper .team-card > input + div input:focus{
     outline: 0;
@@ -184,12 +219,19 @@ h1 span:after{
     vertical-align: top;
     margin-right: 30px;
     background: darkslateblue;
-    color: #fff;
+    color: #000;
     border: 0;
     border-radius: 20px;
 }
+
+.controller-wrapper .btns button.plus{
+    background: powderblue;
+}
+.controller-wrapper .btns button.minus{
+    background: mistyrose;
+}
 .controller-wrapper .btns button:last-of-type{
-    background: darksalmon;
+    background: thistle;
     margin-right: 0;
 }
 .controller-wrapper .added-score{
@@ -205,14 +247,27 @@ h1 span:after{
     width: 75%;
     height: 75%;
     border-radius: 50%;
-    box-shadow: 0 0 5px rgba(0, 0, 0, .5);
 }
 
 .team1{
-    background: gold;
+    &:after{
+        content: '';
+        display: inline-block;
+        width: 100%;
+        height: 100%;
+        background: url(../img/red_car.webp) no-repeat 50%;
+        background-size: contain;
+    }
 }
 .team2{
-    background: violet;
+    &:after{
+        content: '';
+        display: inline-block;
+        width: 100%;
+        height: 100%;
+        background: url(../img/blue_car.webp) no-repeat 50%;
+        background-size: contain;
+    }
 }
 
 .cell .common-team:nth-of-type(1){
