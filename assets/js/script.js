@@ -8,6 +8,8 @@ const data = {
         board: null,
         cells: null,
         controller: document.getElementById('controller'),
+        aside: document.getElementById('aside'),
+        alertTxt: document.querySelectorAll('#aside [data-id]'),
     },
     positionValue: 0,
     teams: {
@@ -132,20 +134,32 @@ function applyValue(){
             data.tags.addedVal.textContent = data.positionValue;
 
             const teamsLen = document.querySelector('[data-id="' + targetTeam.value + '"]').parentElement.childNodes.length;
+
+            data.tags.alertTxt.forEach((t) => {
+                t.classList.remove('active');
+            })
+
             if(teamsLen === 2){
-                const otherTeam = 'team' + (targetTeam.value === 'team1' ? 2 : 1);
+                document.querySelector('[data-id="catch"]').classList.add('active');
+                data.tags.aside.classList.add('active');
+                
+                setTimeout(() => {
+                    data.tags.aside.classList.remove('active');
 
-                data.positionValue = -2;
-                data.teams[otherTeam].tmpScore -= 2;
-
-                effect(otherTeam, () => {
-                    data.positionValue = 0;
-                    data.tags.addedVal.textContent = data.positionValue;
-
-                    for(let key in data.teams){
-                        document.getElementById(key + 'Score').textContent = data.teams[key].score;
-                    }
-                });
+                    const otherTeam = 'team' + (targetTeam.value === 'team1' ? 2 : 1);
+    
+                    data.positionValue = -2;
+                    data.teams[otherTeam].tmpScore -= 2;
+    
+                    effect(otherTeam, () => {
+                        data.positionValue = 0;
+                        data.tags.addedVal.textContent = data.positionValue;
+    
+                        for(let key in data.teams){
+                            document.getElementById(key + 'Score').textContent = data.teams[key].score;
+                        }
+                    });
+                }, 2000)
             }
 
             //스페셜 칸
@@ -153,20 +167,27 @@ function applyValue(){
             if(specialCell){
                 const specialValue = +specialCell.dataset.special;
 
-                data.positionValue = specialValue;
-                data.teams[targetTeam.value].tmpScore += specialValue;
-
+                document.querySelector('[data-id="' + (specialValue > 0 ? 'booster' : 'banana') + '"]').classList.add('active');
+                data.tags.aside.classList.add('active');
 
                 setTimeout(() => {
-                    effect(targetTeam.value, () => {
-                        data.positionValue = 0;
-                        data.tags.addedVal.textContent = data.positionValue;
+                    data.tags.aside.classList.remove('active');
 
-                        for(let key in data.teams){
-                            document.getElementById(key + 'Score').textContent = data.teams[key].score;
-                        }
-                    });
-                }, 200);
+                    data.positionValue = specialValue;
+                    data.teams[targetTeam.value].tmpScore += specialValue;
+    
+    
+                    setTimeout(() => {
+                        effect(targetTeam.value, () => {
+                            data.positionValue = 0;
+                            data.tags.addedVal.textContent = data.positionValue;
+    
+                            for(let key in data.teams){
+                                document.getElementById(key + 'Score').textContent = data.teams[key].score;
+                            }
+                        });
+                    }, 200);
+                }, 2000);
             }
 
             for(let key in data.teams){
