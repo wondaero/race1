@@ -103,6 +103,7 @@ h1 span:after{
     display: flex;
     align-items: center;
     justify-content: center;
+    transform: rotate(0deg);
 }
 .cell[data-idx][data-special]:before{
     content: '';
@@ -132,12 +133,64 @@ h1 span:after{
     border-bottom: 50px solid transparent;
     box-sizing: border-box;
 }
-.cell[data-idx][data-special="-3"]:before{content: '-3'; color: orange;}
+/* .cell[data-idx][data-special="-3"]:before{content: '-3'; color: orange;}
 .cell[data-idx][data-special="-2"]:before{content: '-2'; color: orange;}
 .cell[data-idx][data-special="-1"]:before{content: '-1'; color: orange;}
 .cell[data-idx][data-special="1"]:before{content: '1';}
 .cell[data-idx][data-special="2"]:before{content: '2';}
-.cell[data-idx][data-special="3"]:before{content: '3';}
+.cell[data-idx][data-special="3"]:before{content: '3';} */
+
+.cell[data-idx][data-special="-3"]:before,
+.cell[data-idx][data-special="-2"]:before,
+.cell[data-idx][data-special="-1"]:before{
+    content: '';
+    display: block;
+    width: 250px;
+    height: 250px;
+    background: url(../img/banana.webp) no-repeat 50%;
+    background-size: contain;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.cell[data-idx][data-special="1"]:before,
+.cell[data-idx][data-special="2"]:before,
+.cell[data-idx][data-special="3"]:before{
+    content: '';
+    display: block;
+    width: 200px;
+    height: 200px;
+    background: url(../img/booster.png) no-repeat 50%;
+    background-size: contain;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    filter: blur(3);
+}
+
+.cell[data-idx][data-special]:after{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 120px;
+    font-size: 80px;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: red;
+    border-radius: 50%;
+    color: #fff;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, .5);
+}
+.cell[data-idx][data-special="-3"]:after{content: '-3'}
+.cell[data-idx][data-special="-2"]:after{content: '-2'}
+.cell[data-idx][data-special="-1"]:after{content: '-1'}
+.cell[data-idx][data-special="1"]:after{content: '+1'}
+.cell[data-idx][data-special="2"]:after{content: '+2'}
+.cell[data-idx][data-special="3"]:after{content: '+3'}
 
 .controller-wrapper{
     position: absolute;
@@ -202,7 +255,7 @@ h1 span:after{
     border-bottom: 1px solid #00f;
 }
 .controller-wrapper .team-card > input:checked + div{
-    box-shadow: inset 0 0 16px #00f, 0 0 16px #00f;
+    box-shadow: inset 0 0 40px #00f, 0 0 40px #00f;
     background: linear-gradient(to right, lightblue, #fff);
 }
 
@@ -222,6 +275,11 @@ h1 span:after{
     color: #000;
     border: 0;
     border-radius: 20px;
+    cursor: pointer;
+    transition: transform .2s;
+}
+.controller-wrapper .btns button:hover{
+    transform: scale(1.1);
 }
 
 .controller-wrapper .btns button.plus{
@@ -275,5 +333,5 @@ h1 span:after{
 }
 .cell .common-team:nth-of-type(2){
     z-index: 0;
-    margin: 5% 0 0 5%;
+    /* margin: 5% 0 0 5%; */
 }
