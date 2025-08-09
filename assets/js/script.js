@@ -224,6 +224,18 @@ function effect(team, callback){
         return;
     }
 
+    if(data.positionValue === 0){
+        data.turnIdx++;
+        data.tags.teamInputs.forEach((input) => {
+            input.checked = false;
+            if(input.value === 'team' + data.turn[loop2(data.turnIdx, data.turn.length)]){
+                input.checked = true;
+            }
+        });
+        
+        return;
+    }
+
     const dir = data.positionValue < 0 ? -1 : 1;
     
     data.teams[team].score += (1 * dir);    //스코어 값 변경(데이터)
